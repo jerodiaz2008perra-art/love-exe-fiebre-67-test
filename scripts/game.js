@@ -85,7 +85,7 @@ function menu(){
  btn(despierta?'Nueva partida (¿otra vez sin mí?)':'Nueva partida',()=>{META.partidas++;Store.set('meta',META);restore(fresh())});
  btn('Cargar partida',()=>slots(false));
  btn('Galería',gallery);btn('Personajes',people);btn('Historial',history);btn('Configuración',config);
- btn('Créditos',()=>panel('Créditos','<p>Historia e idea: tú. Para María José.</p><p>Programación y guion base: con ayuda de Claude.</p><p>Arte: porque yo no voy a dibujar una mrd, qué pereza.</p>'+(despierta?'<p><i>...¿Y yo? ¿No salgo en los créditos? — MJ</i></p>':'')));
+ btn('Créditos',()=>panel('Créditos','<p>Historia e idea: tú. Para María José.</p><p>Programación y guion base: todo salió de mi cabeza (o algo así).</p><p>Arte: Gemini hizo todo porque yo no voy a dibujar una mrd, qué pereza.</p>'+(despierta?'<p><i>...¿Y yo? ¿No salgo en los créditos? — MJ</i></p>':'')));
 }
 function panel(t,html){$('ptitle').textContent=t;$('pbody').innerHTML=html;$('panel').hidden=false}
 const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
