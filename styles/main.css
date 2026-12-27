@@ -1,0 +1,39 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#07040b;color:#ffeaf4;font-family:"Trebuchet MS",system-ui,sans-serif;height:100vh;display:grid;place-items:center;overflow:hidden}
+#game{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;overflow:hidden;background:#140b1c;font-size:clamp(11px,1.6vmin + 4px,22px);container-type:size}
+#bg,#tint,#fx{position:absolute;inset:0;width:100%;height:100%}
+#bg{background-size:cover;background-position:center;transition:filter 1s,opacity .5s}
+#tint,#fx{pointer-events:none}
+#bglabel{position:absolute;top:13%;left:50%;transform:translateX(-50%);padding:.3em .8em;border:1px dashed #b9a;font-size:.75em;opacity:.8;white-space:nowrap}
+#sprites{position:absolute;inset:0;pointer-events:none}
+.sprite{position:absolute;bottom:0;height:86%;transform:translateX(-50%);transition:filter .4s,left .4s;animation:breathe 4s ease-in-out infinite;transform-origin:bottom}
+img.sprite{image-rendering:auto}
+.ph{width:24%;height:70%;border-radius:45% 45% 0 0;border:2px dashed var(--c);background:linear-gradient(var(--c),#120a18);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:bold;opacity:.92}
+.dim{filter:brightness(.55)}
+#box{position:absolute;left:2%;right:2%;bottom:2.5%;height:27%;background:rgba(18,8,26,.88);border:2px solid #ff8fc0;border-radius:12px;padding:1.6em 1.4em .8em;cursor:pointer;z-index:4}
+#who{position:absolute;top:-.9em;left:1em;background:#ff5d9e;color:#1b0713;font-weight:bold;padding:.15em .9em;border-radius:6px}
+#who:empty{display:none}
+#text{line-height:1.45;overflow:auto;max-height:100%}
+#next{position:absolute;right:1em;bottom:.4em;animation:blink 1s infinite}
+#choices{position:absolute;left:18%;right:18%;top:42%;bottom:31%;display:flex;flex-direction:column;justify-content:center;gap:.45em;z-index:5;pointer-events:none}
+button{font:inherit;color:#ffeaf4;background:rgba(34,14,46,.93);border:2px solid #c86aa0;border-radius:8px;padding:.45em 1em;cursor:pointer;pointer-events:auto}
+button:hover,button:focus-visible{background:#ff5d9e;color:#1b0713}
+#jbar{position:absolute;top:2.5%;left:2%;display:flex;align-items:center;gap:.6em;background:rgba(10,4,16,.8);padding:.35em .7em;border-radius:8px;z-index:4;font:bold .8em monospace}
+#jtrack{width:18cqw;height:.9em;border:1px solid #fff8;border-radius:4px;overflow:hidden}
+#jfill{height:100%;width:0;background:#ff9ec4;transition:width .7s,background .7s}
+#hud{position:absolute;top:2.5%;right:2%;display:flex;gap:.4em;z-index:4;font-size:.75em}
+#toast{position:absolute;top:11%;left:2%;z-index:6;font:bold .8em monospace;background:#300818ee;padding:.4em .8em;border-radius:6px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:70%}
+#toast.on{opacity:1}
+#card{position:absolute;inset:0;background:#08030cf2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:7;cursor:pointer;padding:6%;font-size:1.4em;white-space:pre-line}
+#menu{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-left:6%;gap:.35em;background:linear-gradient(90deg,#0c0512f0 30%,#0c051240)}
+#menu h1{font-size:2.4em;color:#ff7db4;text-shadow:3px 0 #5ef,-3px 0 #f33;margin-bottom:.4em}
+#menu button{min-width:13em;text-align:left}
+#panel{position:absolute;inset:0;background:#000b;z-index:9;display:grid;place-items:center}
+#panel .inner{width:82%;max-height:88%;overflow:auto;background:#1a0b25;border:2px solid #ff8fc0;border-radius:12px;padding:1.2em}
+#pbody{margin:.8em 0;line-height:1.5}
+#pbody p{margin:.3em 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(11em,1fr));gap:.6em}
+.tile{border:1px solid #c86aa0;border-radius:8px;padding:.6em}
+[hidden]{display:none!important}
+@media (orientation:portrait){#game{width:100vw;height:100vh;aspect-ratio:auto}#box{height:30%}#choices{left:6%;right:6%}.sprite{height:60%;bottom:24%}.ph{width:42%;height:45%}#jtrack{width:24cqw}#hud{top:auto;bottom:33%}}
+@media (orientation:portrait){#choices{top:34%}}

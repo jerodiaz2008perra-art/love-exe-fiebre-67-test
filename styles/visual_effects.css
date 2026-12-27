@@ -1,0 +1,18 @@
+@keyframes breathe{50%{scale:1.008 1.012}}
+@keyframes blink{50%{opacity:.2}}
+@keyframes glitch{0%,100%{transform:none;filter:none}20%{transform:translate(-1%,.4%);filter:hue-rotate(90deg)}40%{transform:translate(1.2%,-.3%) skewX(3deg);filter:invert(.8)}60%{transform:translate(-.6%,0);filter:saturate(4)}80%{transform:translate(.5%,.3%)}}
+@keyframes shake{25%{translate:-1% 0}75%{translate:1% 0}}
+@keyframes pulse{50%{box-shadow:0 0 1.5em #ff002b}}
+.glitch{animation:glitch .5s steps(5)}
+.shake{animation:shake .12s 5}
+#jbar.critico{animation:pulse .7s infinite}
+#jbar.colapso{animation:pulse .3s infinite,glitch .5s steps(5) infinite}
+#tint{transition:background 1s}
+#game[data-nivel="2"] #tint{background:#30004022}
+#game[data-nivel="3"] #tint{background:radial-gradient(transparent 40%,#30001a99)}
+#game[data-nivel="4"] #tint,#game[data-nivel="5"] #tint{background:radial-gradient(transparent 30%,#6a0012bb)}
+#game.sangre #tint{background:radial-gradient(circle at 8% 12%,#8a0010 0 6%,transparent 8%),radial-gradient(circle at 93% 70%,#7a000d 0 9%,transparent 11%),radial-gradient(circle at 84% 8%,#900014 0 3%,transparent 5%),radial-gradient(transparent 25%,#4a0008e6)}
+.mj-oscura{filter:brightness(.75) contrast(1.25) drop-shadow(0 0 1.2em #e0002a)}
+.mj-seria{filter:saturate(.6) brightness(.85)}
+.mj-tierna{filter:brightness(1.08) drop-shadow(0 0 .8em #ff9ec4)}
+.sinfx .glitch,.sinfx .shake,.sinfx #jbar{animation:none!important}
