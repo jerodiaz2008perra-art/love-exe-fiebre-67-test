@@ -215,6 +215,11 @@ window.MANIFEST={
    "id": "lucia",
    "file": "characters/lucia/lucia_neutral.png",
    "description": "Lucía - base neutral provisional; requiere revisión visual"
+  },
+  {
+   "id": "tung",
+   "file": "characters/tung/tung_neutral.png",
+   "description": "Tung Tung Tung Sahur - sprite neutral provisional de cuerpo completo; requiere revisión visual"
   }
  ]
 };

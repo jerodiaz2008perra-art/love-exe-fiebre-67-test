@@ -6,5 +6,5 @@ window.CHARS = {
   vesper:{name:'Vesper', img:'assets/characters/vesper/vesper_neutral.png', color:'#3f8f8a', bio:'Personaje ficticio. Aparece cuando estás solo y sabe cosas.', provisional:true},
   prisma:{name:'Prisma', img:'assets/characters/prisma/prisma_neutral.png', color:'#8d6bd1', bio:'Personaje ficticio. Cambia de peluca y de voz. Siempre toca dos veces su anillo verde.', provisional:true},
   lucia: {name:'Lucía', img:'assets/characters/lucia/lucia_neutral.png', color:'#7f8aa0', bio:'Personaje ficticio. Normal. Sospechosamente normal.', provisional:true},
-  tung:  {name:'Tung Tung Tung Sahur', color:'#a5702f', bio:'Pretendiente no autorizado.'}
+  tung:  {name:'Tung Tung Tung Sahur', img:'assets/characters/tung/tung_neutral.png', color:'#a5702f', bio:'Pretendiente no autorizado.', provisional:true}
 };
