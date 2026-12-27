@@ -25,7 +25,7 @@ button:hover,button:focus-visible{background:#ff5d9e;color:#1b0713}
 #toast{position:absolute;top:11%;left:2%;z-index:6;font:bold .8em monospace;background:#300818ee;padding:.4em .8em;border-radius:6px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:70%}
 #toast.on{opacity:1}
 #card{position:absolute;inset:0;background:#08030cf2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:7;cursor:pointer;padding:6%;font-size:1.4em;white-space:pre-line}
-#menu{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-left:6%;gap:.35em;background:linear-gradient(90deg,#0c0512f0 30%,#0c051240)}
+#menu{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-left:6%;gap:.35em;background:linear-gradient(90deg,rgba(12,5,18,.82),rgba(12,5,18,.48) 35%,rgba(12,5,18,.06) 72%),url("../assets/backgrounds/main/bg_inicio.jpg") center/cover no-repeat}
 #menu h1{font-size:2.4em;color:#ff7db4;text-shadow:3px 0 #5ef,-3px 0 #f33;margin-bottom:.4em}
 #menu button{min-width:13em;text-align:left}
 #panel{position:absolute;inset:0;background:#000b;z-index:9;display:grid;place-items:center}
