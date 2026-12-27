@@ -118,7 +118,9 @@ S.cap13=[card('CAPÍTULO 13\nLo que ella no sabe'), bg('bg_universidad'), cast('
      opt('Recordarle el abrazo del 11/11',[cel(-12,'Le recordaste el abrazo'), add({amor:1}), M('Eso es trampa. Funciona, pero es trampa.')], {si:s=>s.f.abrazo})),
  goto('cap14')];
 
-S.cap14=[card('CAPÍTULO 14\nTung Tung Tung Sahur tiene una propuesta'), bg('bg_templo_tung_tung'), cast('pro','mj','tung'),
+S.cap14=[card('CAPÍTULO 14\nTung Tung Tung Sahur tiene una propuesta'), bg('bg_templo_tung_tung'), cast('pro','tung'),
+ n('La puerta del templo se abre. María José acaba de llegar. Tung se queda tieso; los ojos se le abren de par en par y la sonrisa se le congela.'),
+ cast('pro','mj','tung'),
  M('Contigo siento que...'), fx('shake'), T('TUNG. TUNG. TUNG.'),
  T('María José. Traje una flor. Estoy enamorado de ti.'),
  n('ERROR: SE HA DETECTADO UN PRETENDIENTE NO AUTORIZADO.'), fx('glitch'),
