@@ -18,7 +18,7 @@ const fresh=()=>({scene:'prologo',pc:0,bg:'bg_habitacion_protagonista',cast:[],j
  prismaSecreto:false,ocultoPrisma:false,luciaRegalo:false,mintioLucia:false,
  tungSiguio:false,compliceTung:false,profesoraMuerta:false,contactosBorrados:false,
  sinceridad29:false,fingio29:false,resistio29:false,pidioAyuda29:false,escapo29:false,
- sin_vesper:false,sin_prisma:false,sin_lucia:false,sin_tung:false},
+ sin_vesper:false,sin_prisma:false,sin_lucia:false,sin_tung:false,gatoExp:null},
  v:{verdad:0,mentiras:0,secretos:0,amor:0,pistas:0,s67:0,gato:0,exclusivo:0,vesper:0,prisma:0,lucia:0}});
 let S=fresh(),wait=null,playing=false;
 const view=()=>Object.assign({meta:META},S);
@@ -41,7 +41,7 @@ function step(){
    case 'cast':S.cast=s.c;Scene.cast(s.c,S);break;
    case 'fx':if(s.f==='sangre')S.sangre=true;if(s.f==='limpiar')S.sangre=false;Scene.fx(s.f);break;
    case 'sfx':Sound.sfx(s.id);break;
-   case 'set':Object.assign(S.f,s.o);if(Object.prototype.hasOwnProperty.call(s.o,'orejas'))Scene.cast(S.cast,S);break;
+   case 'set':Object.assign(S.f,s.o);if(Object.prototype.hasOwnProperty.call(s.o,'orejas')||Object.prototype.hasOwnProperty.call(s.o,'gatoExp'))Scene.cast(S.cast,S);break;
    case 'add':for(const k in s.o)S.v[k]+=s.o[k];break;
    case 'cel':{const before=Jealousy.level(S.j),msg=Jealousy.change(S,s.v,s.why);toast(msg);Sound.sfx('ping');if(Jealousy.level(S.j)>before)Sound.sfx('jealousy_up');break}
    case 'mem':META.mems[s.id]=s.t;Store.set('meta',META);toast('Recuerdo guardado: '+s.t);break;
@@ -116,7 +116,12 @@ function gallery(){
  const ends=Object.entries(ENDINGS).map(([k,e])=>`<div class="tile">${META.endings[k]?'<b>'+e.t+'</b>':'??? <br><small>Pista: '+e.h+'</small>'}</div>`).join('');
  panel('Galería',`<h3>Recuerdos</h3><div class="grid">${mems}</div><h3>Finales</h3><div class="grid">${ends}</div>`);
 }
-function people(){Sound.music('gallery');panel('Personajes',Object.entries(CHARS).map(([id,c])=>`<p><b style="color:${c.color}">${c.name}</b>: ${c.bio}${c.provisional||!c.img?' <i>[SPRITE PROVISIONAL]</i>':''}${S.f['sin_'+id]?' <i>[DESAPARECIDA]</i>':''}</p>`).join(''))}
+function people(){
+ Sound.music('gallery');
+ const roster=Object.entries(CHARS).map(([id,c])=>`<p><b style="color:${c.color}">${c.name}</b>: ${c.bio}${c.provisional||!c.img?' <i>[SPRITE PROVISIONAL]</i>':''}${S.f['sin_'+id]?' <i>[DESAPARECIDA]</i>':''}</p>`).join('');
+ const expressions=Object.values(CHARS.pro.expressions).map(e=>`<div class="tile"><div class="expression-preview"><img src="${CHARS.pro.expressionBase}" alt=""><img src="${e.eyes}" alt=""><img src="${e.mouth}" alt=""></div><b>${esc(e.label)}</b><small> Provisional · pendiente de aprobación</small></div>`).join('');
+ panel('Personajes',`${roster}<h3>Expresiones provisionales de Gatito</h3><div class="grid">${expressions}</div>`);
+}
 function history(){Sound.music('gallery');panel('Historial',(S.hist.map(([w,t])=>`<p>${w?'<b>'+CHARS[w].name+':</b> ':''}${esc(t)}</p>`).join('')||'<p>Vacío.</p>')+'<h3>Registro de celos</h3>'+S.log.map(l=>`<p>${l.v>0?'+':''}${l.v} · ${esc(l.why)} (${l.total}%)</p>`).join(''))}
 function config(){
  panel('Configuración','');

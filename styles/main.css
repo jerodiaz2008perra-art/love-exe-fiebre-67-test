@@ -7,6 +7,8 @@ body{background:#07040b;color:#ffeaf4;font-family:"Trebuchet MS",system-ui,sans-
 #bglabel{position:absolute;top:13%;left:50%;transform:translateX(-50%);padding:.3em .8em;border:1px dashed #b9a;font-size:.75em;opacity:.8;white-space:nowrap}
 #sprites{position:absolute;inset:0;pointer-events:none}
 .sprite{position:absolute;bottom:0;height:86%;transform:translateX(-50%);transition:filter .4s,left .4s;animation:breathe 4s ease-in-out infinite;transform-origin:bottom}
+.sprite-stack{aspect-ratio:3/4}
+.sprite-stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
 img.sprite{image-rendering:auto}
 .ph{width:24%;height:70%;border-radius:45% 45% 0 0;border:2px dashed var(--c);background:linear-gradient(var(--c),#120a18);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:bold;opacity:.92}
 .dim{filter:brightness(.55)}
@@ -34,6 +36,8 @@ button:hover,button:focus-visible{background:#ff5d9e;color:#1b0713}
 #pbody p{margin:.3em 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(11em,1fr));gap:.6em}
 .tile{border:1px solid #c86aa0;border-radius:8px;padding:.6em}
+.expression-preview{position:relative;aspect-ratio:3/4;background:#08030c;border-radius:6px;overflow:hidden;margin-bottom:.5em}
+.expression-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 [hidden]{display:none!important}
 @media (orientation:portrait){#game{width:100vw;height:100vh;aspect-ratio:auto}#box{height:30%}#choices{left:6%;right:6%}.sprite{height:60%;bottom:24%}.ph{width:42%;height:45%}#jtrack{width:24cqw}#hud{top:auto;bottom:33%}}
 @media (orientation:portrait){#choices{top:34%}}

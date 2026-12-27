@@ -132,10 +132,11 @@ S.cap14=[card('CAPÍTULO 14\nTung Tung Tung Sahur tiene una propuesta'), bg('bg_
 
 S.cap15=[card('CAPÍTULO 15\nSu gatito'), bg('bg_habitacion_gatitos'), cast('pro','mj'),
  M('Te traje una cosita.'), n('Orejas de gato. Y una cola. Las tenía guardadas desde quién sabe cuándo.'),
- ask(opt('Ponértelas y decir «miau»',[add({gato:2}), set({orejas:true}), fx('tierna'), M('AY. Mi gatito. MI gatito.'), mem('gato','Su gatito')]),
-     opt('Ponértelas con cara de dignidad',[add({gato:1}), set({orejas:true}), M('Cara seria, pero no te las quitas.')]),
-     opt('«Ni loco»',[cel(7,'Rechazaste las orejas'), M('Ya veremos.')])),
- set({orejas:false}), goto('cap16')];
+ ask(opt('Ponértelas y decir «miau»',[add({gato:2}), set({orejas:true,gatoExp:'gato_sonrojado'}), fx('tierna'), M('AY. Mi gatito. MI gatito.'), mem('gato','Su gatito')]),
+     opt('Ponértelas con cara de dignidad',[add({gato:1}), set({orejas:true,gatoExp:'gato_serio'}), M('Cara seria, pero no te las quitas.')]),
+     opt('«Ni loco»',[set({gatoExp:'gato_neutral'}), cel(7,'Rechazaste las orejas'), M('Ya veremos.')])),
+ set({orejas:false}), n('Por un segundo, te olvidas de posar. María José memoriza esa expresión sin decir nada.'),
+ set({gatoExp:null}), goto('cap16')];
 
 S.cap16=[card('CAPÍTULO 16\nMaría José.exe'), bg('bg_habitacion_encierro'), cast('pro','exe'), fx('glitch'),
  X('Cerré la puerta. No te asustes. Está bonito aquí, ¿no?'),

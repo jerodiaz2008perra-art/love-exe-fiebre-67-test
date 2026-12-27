@@ -23,9 +23,28 @@ window.Scene=(()=>{
   alive.forEach((id,k)=>{const c=CHARS[id];let el;
    const giftVariant=id==='pro'&&((state.scene==='cap15'&&state.f.orejas)||state.f.finalCatboy);
    const routeSilhouette=id==='tung'&&state.f&&state.f.rutaFiebre;
-   const src=routeSilhouette?null:giftVariant&&c.giftImg?c.giftImg:c.img;
+   const expression=id==='pro'&&!giftVariant&&state.f.gatoExp&&c.expressions&&c.expressions[state.f.gatoExp];
+   const src=routeSilhouette?null:giftVariant&&c.giftImg?c.giftImg:expression?null:c.img;
    const ph=()=>{const d=document.createElement('div');d.className='sprite ph';d.style.setProperty('--c',c.color);d.textContent=c.name+' (sprite provisional)';return d};
-   if(src){el=new Image();el.className='sprite';el.src=src;el.alt=c.provisional?c.name+' (sprite provisional)':c.name;el.title=c.provisional?c.name+' — sprite provisional':c.name;el.onerror=()=>{const d=ph();d.style.left=el.style.left;d.dataset.id=id;el.replaceWith(d)}}else el=ph();
+   if(routeSilhouette)el=ph();
+   else if(expression&&c.expressionBase){
+    el=document.createElement('div');el.className='sprite sprite-stack';el.setAttribute('role','img');el.setAttribute('aria-label',`${c.name}: ${expression.label}`);
+    let failed=false;
+    const fallback=()=>{
+     if(failed)return;failed=true;
+     const img=new Image();img.className='sprite';img.alt=c.name+' — '+expression.label;img.src=expression.img;
+     img.onerror=()=>{console.error('No se pudo cargar el sprite compuesto de Gatito:',expression.img);const d=ph();d.style.left=el.style.left;d.dataset.id=id;el.replaceWith(d);el=d};
+     img.style.left=el.style.left;img.dataset.id=id;el.replaceWith(img);el=img;
+    };
+    [c.expressionBase,expression.eyes,expression.mouth].forEach((file,index)=>{
+     const img=new Image();img.alt=index?'':'';
+     if(index)img.setAttribute('aria-hidden','true');
+     img.onerror=()=>{console.error('No se pudo cargar una capa facial de Gatito:',file);fallback()};
+     img.src=file;el.appendChild(img);
+    });
+   }
+   else if(src){el=new Image();el.className='sprite';el.src=src;el.alt=c.provisional?c.name+' (sprite provisional)':c.name;el.title=c.provisional?c.name+' — sprite provisional':c.name;el.onerror=()=>{const d=ph();d.style.left=el.style.left;d.dataset.id=id;el.replaceWith(d)}}
+   else el=ph();
    el.style.left=(pos[k]-(giftVariant&&alive.length>1?2.5:0))+'%';if(alive.length===4)el.style.height='60%';el.dataset.id=id;
    if(id==='exe')el.classList.add('mj-oscura');
    box.appendChild(el)});

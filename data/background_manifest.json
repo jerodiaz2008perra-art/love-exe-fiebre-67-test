@@ -215,6 +215,86 @@
       "id": "lucia",
       "file": "characters/lucia/lucia_neutral.png",
       "description": "Lucía - base neutral provisional; requiere revisión visual"
+    },
+    {
+      "id": "protagonista_gato_base",
+      "file": "characters/protagonista/protagonista_gato_base.png",
+      "description": "Gatito - base transparente con nariz para capas faciales; provisional, pendiente de aprobación"
+    },
+    {
+      "id": "protagonista_gato_asustado_boca",
+      "file": "characters/protagonista/protagonista_gato_asustado_boca.png",
+      "description": "Gatito asustado - capa de boca alineada; provisional, pendiente de aprobación"
+    },
+    {
+      "id": "protagonista_gato_asustado_ojos",
+      "file": "characters/protagonista/protagonista_gato_asustado_ojos.png",
+      "description": "Gatito asustado - capa de ojos alineada; provisional, pendiente de aprobación"
+    },
+    {
+      "id": "protagonista_gato_asustado",
+      "file": "characters/protagonista/protagonista_gato_asustado.png",
+      "description": "Gatito asustado - sprite compuesto; provisional, pendiente de aprobación"
+    },
+    {
+      "id": "protagonista_gato_neutral_boca",
+      "file": "characters/protagonista/protagonista_gato_neutral_boca.png",
+      "description": "Gatito neutral - capa de boca alineada; provisional, pendiente de aprobación"
+    },
+    {
+      "id": "protagonista_gato_neutral_ojos",
+      "file": "characters/protagonista/protagonista_gato_neutral_ojos.png",
+      "description": "Gatito neutral - capa de ojos alineada; provisional, pendiente de aprobación"
+    },
+    {
+      "id": "protagonista_gato_neutral",
+      "file": "characters/protagonista/protagonista_gato_neutral.png",
+      "description": "Gatito neutral - sprite compuesto; provisional, pendiente de aprobación"
+    },
+    {
+      "id": "protagonista_gato_serio_boca",
+      "file": "characters/protagonista/protagonista_gato_serio_boca.png",
+      "description": "Gatito serio - capa de boca alineada; provisional, pendiente de aprobación"
+    },
+    {
+      "id": "protagonista_gato_serio_ojos",
+      "file": "characters/protagonista/protagonista_gato_serio_ojos.png",
+      "description": "Gatito serio - capa de ojos alineada; provisional, pendiente de aprobación"
+    },
+    {
+      "id": "protagonista_gato_serio",
+      "file": "characters/protagonista/protagonista_gato_serio.png",
+      "description": "Gatito serio - sprite compuesto; provisional, pendiente de aprobación"
+    },
+    {
+      "id": "protagonista_gato_sonrojado_boca",
+      "file": "characters/protagonista/protagonista_gato_sonrojado_boca.png",
+      "description": "Gatito sonrojado - capa de boca alineada; provisional, pendiente de aprobación"
+    },
+    {
+      "id": "protagonista_gato_sonrojado_ojos",
+      "file": "characters/protagonista/protagonista_gato_sonrojado_ojos.png",
+      "description": "Gatito sonrojado - capa de ojos alineada; provisional, pendiente de aprobación"
+    },
+    {
+      "id": "protagonista_gato_sonrojado",
+      "file": "characters/protagonista/protagonista_gato_sonrojado.png",
+      "description": "Gatito sonrojado - sprite compuesto; provisional, pendiente de aprobación"
+    },
+    {
+      "id": "protagonista_gato_triste_boca",
+      "file": "characters/protagonista/protagonista_gato_triste_boca.png",
+      "description": "Gatito triste - capa de boca alineada; provisional, pendiente de aprobación"
+    },
+    {
+      "id": "protagonista_gato_triste_ojos",
+      "file": "characters/protagonista/protagonista_gato_triste_ojos.png",
+      "description": "Gatito triste - capa de ojos alineada; provisional, pendiente de aprobación"
+    },
+    {
+      "id": "protagonista_gato_triste",
+      "file": "characters/protagonista/protagonista_gato_triste.png",
+      "description": "Gatito triste - sprite compuesto; provisional, pendiente de aprobación"
     }
   ]
 }
