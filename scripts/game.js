@@ -12,7 +12,13 @@ for(const [name,steps] of Object.entries(SCENES)){
   else out.push(s)});
  comp(steps);PROG[name]=out;
 }
-const fresh=()=>({scene:'prologo',pc:0,bg:'bg_habitacion_protagonista',cast:[],j:0,log:[],hist:[],ret:null,sangre:false,f:{},
+const fresh=()=>({scene:'prologo',pc:0,bg:'bg_habitacion_protagonista',cast:[],j:0,log:[],hist:[],ret:null,sangre:false,f:{
+ rutaFiebre:false,colapso:false,rivalDesaparecio:false,encubrioRival:false,confesoRival:false,
+ majoSospecha:false,aceptoObsesion:false,notaVesper:false,ocultoVesper:false,
+ prismaSecreto:false,ocultoPrisma:false,luciaRegalo:false,mintioLucia:false,
+ tungSiguio:false,compliceTung:false,profesoraMuerta:false,contactosBorrados:false,
+ sinceridad29:false,fingio29:false,resistio29:false,pidioAyuda29:false,escapo29:false,
+ sin_vesper:false,sin_prisma:false,sin_lucia:false,sin_tung:false},
  v:{verdad:0,mentiras:0,secretos:0,amor:0,pistas:0,s67:0,gato:0,exclusivo:0,vesper:0,prisma:0,lucia:0}});
 let S=fresh(),wait=null,playing=false;
 const view=()=>Object.assign({meta:META},S);
@@ -23,7 +29,7 @@ const autosave=()=>Store.set('auto',snapshot());
 function step(){
  for(let guard=0;guard<500;guard++){
   // Colapso: interrumpe la historia y luego regresa.
-  if(S.j>=100&&!S.f.colapso){S.f.colapso=true;S.ret={scene:S.scene,pc:S.pc,bg:S.bg,cast:S.cast};S.scene='colapso';S.pc=0;Sound.setScene('colapso');Sound.sfx('collapse_transition')}
+  if(S.j>=100&&!S.f.colapso&&!S.f.rutaFiebre){S.f.colapso=true;S.ret={scene:S.scene,pc:S.pc,bg:S.bg,cast:S.cast};S.scene='colapso';S.pc=0;Sound.setScene('colapso');Sound.sfx('collapse_transition')}
   const s=PROG[S.scene][S.pc];
   if(!s)return;
   switch(s.k){
@@ -34,6 +40,7 @@ function step(){
    case 'bg':{const changed=S.bg!==s.id;S.bg=s.id;Scene.load(s.id,Jealousy.level(S.j));if(changed)Sound.sfx('scene_change');break}
    case 'cast':S.cast=s.c;Scene.cast(s.c,S);break;
    case 'fx':if(s.f==='sangre')S.sangre=true;if(s.f==='limpiar')S.sangre=false;Scene.fx(s.f);break;
+   case 'sfx':Sound.sfx(s.id);break;
    case 'set':Object.assign(S.f,s.o);if(Object.prototype.hasOwnProperty.call(s.o,'orejas'))Scene.cast(S.cast,S);break;
    case 'add':for(const k in s.o)S.v[k]+=s.o[k];break;
    case 'cel':{const before=Jealousy.level(S.j),msg=Jealousy.change(S,s.v,s.why);toast(msg);Sound.sfx('ping');if(Jealousy.level(S.j)>before)Sound.sfx('jealousy_up');break}
@@ -64,10 +71,16 @@ function ending(id){
  const e=ENDINGS[id];META.endings[id]=true;Store.set('meta',META);
  Sound.setScene('ending_'+id);Sound.sfx('ending_unlock');
  playing=false;wait='end';$('box').hidden=true;
- $('card').textContent=`${e.t}\n\n${e.x}\n\n(Finales: ${Object.keys(META.endings).length}/7 · toca para volver)`;$('card').hidden=false;
+ $('card').textContent=`${e.t}\n\n${e.x}\n\n(Finales: ${Object.keys(META.endings).length}/${Object.keys(ENDINGS).length} · toca para volver)`;$('card').hidden=false;
 }
 function restore(data){
- S=Object.assign(fresh(),JSON.parse(JSON.stringify(data)));playing=true;wait=null;
+ const saved=JSON.parse(JSON.stringify(data)),defaults=fresh(),defaultF=defaults.f,defaultV=defaults.v;
+ S=Object.assign(defaults,saved);
+ S.f=Object.assign(defaultF,saved.f||{});
+ S.v=Object.assign(defaultV,saved.v||{});
+ S.log=Array.isArray(saved.log)?saved.log:defaults.log;
+ S.hist=Array.isArray(saved.hist)?saved.hist:defaults.hist;
+ playing=true;wait=null;
  $('menu').hidden=$('panel').hidden=$('card').hidden=true;$('box').hidden=true;$('choices').innerHTML='';
  $('game').classList.toggle('sangre',S.sangre);$('toast').classList.remove('on');$('hud').hidden=false;$('jbar').hidden=!CFG.bar;
  Jealousy.paint(S.j);Sound.start();Sound.setScene(S.scene);Scene.load(S.bg,Jealousy.level(S.j));Scene.cast(S.cast,S);step();

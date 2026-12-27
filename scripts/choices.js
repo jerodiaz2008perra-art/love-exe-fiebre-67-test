@@ -6,6 +6,7 @@ window.K = {
   cast:(...c)=>({k:'cast',c}),
   card:t=>({k:'card',t}),
   fx:f=>({k:'fx',f}),
+  sfx:id=>({k:'sfx',id}),
   set:o=>({k:'set',o}),
   add:o=>({k:'add',o}),
   cel:(v,why)=>({k:'cel',v,why}),

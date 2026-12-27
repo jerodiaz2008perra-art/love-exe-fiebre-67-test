@@ -20,6 +20,18 @@ window.Sound=(()=>{
    cap15:{music:'happiness',ambience:'room'},
    cap16:{music:'confinement',ambience:'void'},
    cap17:{music:'maria_jose_exe',ambience:'void'},
+   cap18:{music:'happiness',ambience:'room'},
+   cap19:{music:'breakup',ambience:'void'},
+   cap20:{music:'jealousy_exe',ambience:'city'},
+   cap21:{music:'reunion',ambience:'room'},
+   cap22:{music:'jealousy',ambience:'university'},
+   cap23:{music:'maria_jose_exe',ambience:'void'},
+   cap24:{music:'conversation',ambience:'university'},
+   cap25:{music:'happiness',ambience:'university'},
+   cap26:{music:'jealousy_exe',ambience:'university'},
+   cap27:{music:'jealousy_exe',ambience:'university'},
+   cap28:{music:'confinement',ambience:'room'},
+   cap29:{music:'confinement',ambience:'void'},
    final:{music:'main_theme'},
    colapso:{music:'collapse',ambience:'void'},
    ending_bueno:{music:'ending_bueno'},
@@ -28,7 +40,10 @@ window.Sound=(()=>{
    ending_secreto:{music:'ending_secreto'},
    ending_f67:{music:'ending_f67'},
    ending_catboy:{music:'ending_catboy'},
-   ending_verdadero:{music:'ending_verdadero'}
+   ending_verdadero:{music:'ending_verdadero'},
+   ending_final_fiebre_de_celos:{music:'collapse'},
+   ending_final_solo_mio:{music:'ending_yandere'},
+   ending_final_libertad:{music:'ending_verdadero'}
   }
  };
  const sfxPaths={
@@ -235,7 +250,7 @@ window.Sound=(()=>{
  }
  function ambience(id){if(unlocked)switchTrack('ambience',id)}
  if(window.location.protocol!=='file:'&&typeof fetch==='function'){
-  fetch('assets/audio/manifest.json').then(response=>{
+  fetch('assets/audio/manifest.json?v=20261227-fiebre-final').then(response=>{
    if(!response.ok)throw new Error(`HTTP ${response.status} al cargar assets/audio/manifest.json`);
    return response.json();
   }).then(data=>{

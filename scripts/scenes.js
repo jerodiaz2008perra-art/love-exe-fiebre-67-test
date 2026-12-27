@@ -19,13 +19,14 @@ window.Scene=(()=>{
  function cast(ids,state){
   const box=$('sprites');box.innerHTML='';
   const alive=ids.filter(i=>!state.f['sin_'+i]);
-  const pos={1:[50],2:[30,70],3:[20,50,80]}[alive.length]||[];
+  const pos={1:[50],2:[30,70],3:[20,50,80],4:[12,37,63,88]}[alive.length]||[];
   alive.forEach((id,k)=>{const c=CHARS[id];let el;
    const giftVariant=id==='pro'&&((state.scene==='cap15'&&state.f.orejas)||state.f.finalCatboy);
-   const src=giftVariant&&c.giftImg?c.giftImg:c.img;
+   const routeSilhouette=id==='tung'&&state.f&&state.f.rutaFiebre;
+   const src=routeSilhouette?null:giftVariant&&c.giftImg?c.giftImg:c.img;
    const ph=()=>{const d=document.createElement('div');d.className='sprite ph';d.style.setProperty('--c',c.color);d.textContent=c.name+' (sprite provisional)';return d};
    if(src){el=new Image();el.className='sprite';el.src=src;el.alt=c.provisional?c.name+' (sprite provisional)':c.name;el.title=c.provisional?c.name+' — sprite provisional':c.name;el.onerror=()=>{const d=ph();d.style.left=el.style.left;d.dataset.id=id;el.replaceWith(d)}}else el=ph();
-   el.style.left=(pos[k]-(giftVariant&&alive.length>1?2.5:0))+'%';el.dataset.id=id;
+   el.style.left=(pos[k]-(giftVariant&&alive.length>1?2.5:0))+'%';if(alive.length===4)el.style.height='60%';el.dataset.id=id;
    if(id==='exe')el.classList.add('mj-oscura');
    box.appendChild(el)});
  }
